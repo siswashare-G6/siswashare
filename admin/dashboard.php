@@ -131,7 +131,7 @@ require "../includes/header.php";
             <div class="card-body">
                 <div class="small text-muted">Collection Points</div>
                 <div class="h3 mb-0"><?php echo $stats["open_points"]; ?>/<?php echo $stats["total_points"]; ?></div>
-                <small class="text-muted"><?php echo $stats["drives"]; ?> move-out drive(s)</small>
+                <small class="text-muted"><?php echo $stats["drives"]; ?> collection event(s)</small>
             </div>
         </div>
     </div>

@@ -17,7 +17,7 @@ $current = $_SERVER["PHP_SELF"];
 ?>
 
 <!-- Menu bar -->
-<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
         <span class="navbar-brand">
             &#127891; SiswaShare
@@ -34,6 +34,14 @@ $current = $_SERVER["PHP_SELF"];
         <div class="collapse navbar-collapse" id="mainNavbar">
             <!-- Page links -->
             <ul class="navbar-nav mx-auto">
+                                <li class="nav-item">
+                    <a class="nav-link <?php if ($page_title == "Home") echo "active"; ?>"
+                       href="<?php echo $base; ?>index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?php if (strpos($current, "/drives/") !== false) echo "active"; ?>"
+                       href="<?php echo $base; ?>drives/index.php">Collection events</a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link <?php if (strpos($current, "/collection_points/") !== false) echo "active"; ?>"
                        href="<?php echo $base; ?>collection_points/index.php">Collection points</a>
