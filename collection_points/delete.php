@@ -11,9 +11,13 @@ if (isset($_POST["id"]))
 
 
 $used = 0;
-$rs_items = mysqli_query($conn, "SELECT id FROM items WHERE collection_point_id = $id");
-$rs_drives = mysqli_query($conn, "SELECT id FROM move_out_drives WHERE collection_point_id = $id");
-if ($rs_items && $rs_drives)
+$stmt = mysqli_prepare($conn, "SELECT (SELECT COUNT(*) FROM items WHERE collection_point_id = ?)
+    + (SELECT COUNT(*) FROM move_out_drives WHERE collection_point_id = ?)");
+mysqli_stmt_bind_param($stmt, "ii", $id, $id);
+mysqli_stmt_execute($stmt);
+mysqli_stmt_bind_result($stmt, $used);
+mysqli_stmt_fetch($stmt);
+mysqli_stmt_close($stmt);
 {
     $used = mysqli_num_rows($rs_items) + mysqli_num_rows($rs_drives);
 }
