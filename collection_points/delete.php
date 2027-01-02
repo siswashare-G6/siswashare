@@ -43,7 +43,7 @@ else
     }
     elseif (mysqli_stmt_affected_rows($stmt) == 0)
     {
-        $_SESSION["message"] = "That collection point was not found.";
+        $_SESSION["message"] = "Collection point was not found.";
     }
     else
     {
